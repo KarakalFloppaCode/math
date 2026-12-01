@@ -2,12 +2,14 @@
 #include <Windows.h>
 
 
-double f(double x) {
+double f(double x) 
+{
     return exp(-x * x);
 }
 
 
-double Simpson(double a, double b, int n, double I) {
+double Simpson(double a, double b, int n, double I) 
+{
     double x_i = 0;
     double f_i = 0;
     double kf_i = 0;
@@ -29,18 +31,28 @@ double Simpson(double a, double b, int n, double I) {
         f_i = f(x_i); 
 
         int k_i;
-        if (i == 0 || i == n) {
+        if (i == 0 || i == n) 
+        {
             k_i = 1;
         }
-        else if (i % 2 != 0) {
+        else if (i % 2 != 0) 
+        {
             k_i = 4;
         }
-        else {
+        else 
+        {
             k_i = 2;
         }
         kf_i = k_i * f_i;
         sum += kf_i;
-        std::cout << i << "\t" << x_i << "\t\t" << f_i << "\t\t" << k_i << "\t" << kf_i << "\n";
+        if (i != 0)
+        {
+            std::cout << i << "\t" << x_i << "\t\t" << f_i << "\t" << k_i << "\t" << kf_i << "\n";
+        }
+        else
+        {
+            std::cout << i << "\t" << x_i << "\t\t" << f_i << "\t\t" << k_i << "\t" << kf_i << "\n";
+        }
     }
 
     I_otve = (h / 3.0) * sum;
@@ -57,7 +69,8 @@ double Simpson(double a, double b, int n, double I) {
     return abs;
 }
 
-int main() {
+int main() 
+{
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
 
